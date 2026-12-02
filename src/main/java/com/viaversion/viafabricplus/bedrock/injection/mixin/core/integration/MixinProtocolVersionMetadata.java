@@ -23,10 +23,9 @@ package com.viaversion.viafabricplus.bedrock.injection.mixin.core.integration;
 
 import com.viaversion.viafabricplus.screen.impl.protocol.ProtocolVersionMetadata;
 import com.viaversion.viaversion.api.protocol.version.ProtocolVersion;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.raphimc.viabedrock.api.BedrockProtocolVersion;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -34,14 +33,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = ProtocolVersionMetadata.class, remap = false)
 public abstract class MixinProtocolVersionMetadata {
 
-    @Unique
-    private static final Identifier viaFabricPlusBedrock$icon = Identifier.withDefaultNamespace("textures/block/bedrock.png");
-
     // The name of the Bedrock version changes with every ViaBedrock update, so it is no key of the metadata file
-    @Inject(method = "icon(Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;)Lnet/minecraft/resources/Identifier;", at = @At("HEAD"), cancellable = true)
-    private static void bedrockIcon(final ProtocolVersion version, final CallbackInfoReturnable<Identifier> cir) {
+    @Inject(method = "icon(Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;)Lnet/minecraft/client/resources/model/sprite/SpriteId;", at = @At("HEAD"), cancellable = true)
+    private static void bedrockIcon(final ProtocolVersion version, final CallbackInfoReturnable<SpriteId> cir) {
         if (BedrockProtocolVersion.BEDROCK_LATEST.equals(version)) {
-            cir.setReturnValue(viaFabricPlusBedrock$icon);
+            cir.setReturnValue(ProtocolVersionMetadata.sprite("block/bedrock"));
         }
     }
 
