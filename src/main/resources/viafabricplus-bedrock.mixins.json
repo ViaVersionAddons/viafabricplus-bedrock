@@ -21,7 +21,7 @@
     "core.integration.MixinServerListsScreen",
     "core.integration.MixinServerStatusPinger",
     "core.integration.MixinSettingsScreen",
-    "core.performance.MixinProtocolVersionCompare",
+    "core.performance.MixinProtocolVersion",
     "core.performance.MixinSpecialProtocolVersion",
     "core.integration.MixinVFPPopup",
     "features.block.MixinAbstractCauldronBlock",
