@@ -24,7 +24,7 @@ package com.viaversion.viafabricplus.bedrock.injection.mixin.features.misc;
 import com.viaversion.viafabricplus.ViaFabricPlus;
 import java.util.Collection;
 import java.util.Set;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 import net.raphimc.viabedrock.api.BedrockProtocolVersion;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,14 +33,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(ClientSuggestionProvider.class)
-public abstract class MixinClientSuggestionProvider {
+@Mixin(ClientSuggestionContext.class)
+public abstract class MixinClientSuggestionContext {
 
     @Shadow
     @Final
     private Set<String> customCompletionSuggestions;
 
-    @Inject(method = {"getOnlinePlayerNames", "getCustomTabSuggestions"}, at = @At("HEAD"), cancellable = true)
+    @Inject(method = {"onlinePlayerNames", "customTabSuggestions"}, at = @At("HEAD"), cancellable = true)
     private void returnChatSuggestions(final CallbackInfoReturnable<Collection<String>> cir) {
         if (ViaFabricPlus.api().targetVersion().equals(BedrockProtocolVersion.BEDROCK_LATEST)) {
             cir.setReturnValue(this.customCompletionSuggestions);

@@ -25,6 +25,7 @@ import com.viaversion.viafabricplus.bedrock.injection.access.IServerAddress;
 import com.viaversion.viafabricplus.bedrock.protocoltranslator.network.NetherNetAddressParser;
 import java.net.SocketAddress;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
+import net.minecraft.network.QueryProperties;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -41,7 +42,7 @@ public abstract class MixinServerAddress implements IServerAddress {
         }
         final SocketAddress netherNetAddress = NetherNetAddressParser.parse(input);
         if (netherNetAddress != null) {
-            final ServerAddress address = new ServerAddress("nethernet.viafabricplus.localhost", 25565);
+            final ServerAddress address = new ServerAddress("nethernet.viafabricplus.localhost", 25565, QueryProperties.EMPTY);
             ((IServerAddress) (Object) address).viaFabricPlusBedrock$setNetherNetAddress(netherNetAddress);
             cir.setReturnValue(address);
         }
