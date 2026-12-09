@@ -38,7 +38,7 @@ public abstract class MixinProtocolVersionMetadata {
     private static final Identifier viaFabricPlusBedrock$icon = Identifier.withDefaultNamespace("textures/block/bedrock.png");
 
     // The name of the Bedrock version changes with every ViaBedrock update, so it is no key of the metadata file
-    @Inject(method = "icon(Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;)Lnet/minecraft/resources/Identifier;", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "icon(Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;)Lnet/minecraft/client/resources/model/sprite/SpriteId;", at = @At("HEAD"), cancellable = true)
     private static void bedrockIcon(final ProtocolVersion version, final CallbackInfoReturnable<Identifier> cir) {
         if (BedrockProtocolVersion.BEDROCK_LATEST.equals(version)) {
             cir.setReturnValue(viaFabricPlusBedrock$icon);

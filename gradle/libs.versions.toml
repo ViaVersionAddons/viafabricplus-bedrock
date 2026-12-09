@@ -10,7 +10,7 @@ fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-l
 fabric-loom-plugin = { module = "net.fabricmc.fabric-loom:net.fabricmc.fabric-loom.gradle.plugin", version.ref = "fabric-loom" }
 foojay-resolver-convention-plugin = { module = "org.gradle.toolchains.foojay-resolver-convention:org.gradle.toolchains.foojay-resolver-convention.gradle.plugin", version = "1.0.0" }
 viafabricplus = { module = "com.viaversion:viafabricplus", version = "5.2.0-SNAPSHOT" }
-viabedrock = { module = "net.raphimc:ViaBedrock", version = "0.0.32-20261030.114258-1" }
+viabedrock = { module = "net.raphimc:ViaBedrock", version = "0.0.33-SNAPSHOT" }
 minecraftauth = { module = "net.raphimc:MinecraftAuth", version = "5.0.2" }
 netty-transport-nethernet = { module = "org.cloudburstmc.netty:netty-transport-nethernet", version = "2.0.0.CR6-20261203.181844-28" }
 libdatachannel-java-arch-detect = { module = "dev.opencollab:libdatachannel-java-arch-detect", version = "0.24.6.0-20261201.112142-16" }

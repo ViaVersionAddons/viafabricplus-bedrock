@@ -25,7 +25,7 @@ dependencyResolutionManagement {
         }
         maven("https://jitpack.io") {
             content {
-                includeGroup("com.github.oryxel1")
+                includeGroupByRegex("com\\.github\\..+")
             }
         }
     }

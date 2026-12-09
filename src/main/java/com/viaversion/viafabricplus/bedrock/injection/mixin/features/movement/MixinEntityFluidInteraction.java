@@ -72,4 +72,14 @@ public abstract class MixinEntityFluidInteraction {
         }
     }
 
+    // Dropping the threshold skips the boost small currents would get
+    @ModifyConstant(method = "applyCurrentsTo", constant = @Constant(doubleValue = 0.0045000000000000005, ordinal = 0))
+    private double dontScaleSmallValues(final double constant) {
+        if (ViaFabricPlus.api().targetVersion().equals(BedrockProtocolVersion.BEDROCK_LATEST)) {
+            return -1;
+        } else {
+            return constant;
+        }
+    }
+
 }
