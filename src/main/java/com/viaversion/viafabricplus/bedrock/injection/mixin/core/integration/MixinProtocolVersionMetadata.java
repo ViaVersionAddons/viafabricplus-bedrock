@@ -35,7 +35,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MixinProtocolVersionMetadata {
 
     @Unique
-    private static final SpriteId viaFabricPlusBedrock$icon = ProtocolVersionMetadata.sprite("block/bedrock.png");
+    private static final SpriteId viaFabricPlusBedrock$icon = ProtocolVersionMetadata.sprite("block/bedrock");
 
     // The name of the Bedrock version changes with every ViaBedrock update, so it is no key of the metadata file
     @Inject(method = "icon(Lcom/viaversion/viaversion/api/protocol/version/ProtocolVersion;)Lnet/minecraft/client/resources/model/sprite/SpriteId;", at = @At("HEAD"), cancellable = true)
