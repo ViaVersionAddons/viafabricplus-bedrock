@@ -44,6 +44,8 @@
     "features.misc.MixinClientSuggestionContext",
     "features.misc.MixinInventoryScreen",
     "features.misc.MixinMinecraft",
+    "features.misc.MixinPlayerMenuItem",
+    "features.misc.MixinSocialInteractionsPlayerList",
     "features.movement.MixinEntity",
     "features.movement.MixinEntityFluidInteraction",
     "features.movement.MixinEntityFluidInteraction_CurrentAccumulator",
