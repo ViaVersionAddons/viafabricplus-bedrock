@@ -24,7 +24,7 @@ dependencyResolutionManagement {
         }
         maven("https://jitpack.io") {
             content {
-                includeGroup("com.github.oryxel1")
+                includeGroup("com.github.oryxel1.CubeConverter")
             }
         }
     }

@@ -97,7 +97,7 @@ public abstract class MixinPlayer extends Avatar {
         return true;
     }
 
-    @Redirect(method = "travel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V", ordinal = 1))
+    @Redirect(method = "travel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V", ordinal = 0))
     private void removeFlySlipperiness(final Player instance, final Vec3 movement, @Local(argsOnly = true) final Vec3 input) {
         if (ViaFabricPlus.api().targetVersion().equals(BedrockProtocolVersion.BEDROCK_LATEST) && input.horizontalDistanceSqr() == 0) {
             instance.setDeltaMovement(new Vec3(0, movement.y, 0));

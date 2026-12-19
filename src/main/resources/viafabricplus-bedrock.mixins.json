@@ -41,7 +41,7 @@
     "features.block.MixinLecternBlock",
     "features.block.MixinSeaPickleBlock",
     "features.block.MixinTrapDoorBlock",
-    "features.misc.MixinClientSuggestionProvider",
+    "features.misc.MixinClientSuggestionContext",
     "features.misc.MixinInventoryScreen",
     "features.misc.MixinMinecraft",
     "features.movement.MixinEntity",
