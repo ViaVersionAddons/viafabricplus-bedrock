@@ -44,12 +44,9 @@ public abstract class MixinJoinMultiplayerScreen {
     private ServerAddress replaceDefaultPort(final String input, final Operation<ServerAddress> original, @Local(argsOnly = true) final ServerData data) {
         final IServerData mixinServerInfo = (IServerData) data;
 
-        final ProtocolVersion version;
-        if (mixinServerInfo.viaFabricPlus$passedDirectConnectScreen()) {
-            version = ViaFabricPlus.api().targetVersion();
-        } else {
-            version = mixinServerInfo.viaFabricPlus$forcedVersion();
-        }
+        final ProtocolVersion version = mixinServerInfo.viaFabricPlus$forcedVersion() != null && !mixinServerInfo.viaFabricPlus$passedDirectConnectScreen()
+            ? mixinServerInfo.viaFabricPlus$forcedVersion()
+            : ViaFabricPlus.api().targetVersion();
         return original.call(ViaFabricPlusBedrock.impl().settings().replaceDefaultPort(input, version));
     }
 
