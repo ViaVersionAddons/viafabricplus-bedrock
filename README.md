@@ -4,7 +4,7 @@ Addon for [ViaFabricPlus](https://github.com/ViaVersion/ViaFabricPlus) that adds
 
 ## Usage
 
-1. Install [ViaFabricPlus](https://modrinth.com/mod/viafabricplus) 5.1.0 or newer and this addon.
+1. Install [ViaFabricPlus](https://modrinth.com/mod/viafabricplus) 5.2.1 or newer and this addon.
 2. Select the Bedrock version in the ViaFabricPlus screen.
 3. Optionally, log in under `Settings > Bedrock > Account for Bedrock Edition`. This is needed for online mode servers,
    `Bedrock Realms` and `Bedrock Friends`.
