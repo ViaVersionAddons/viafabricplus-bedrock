@@ -47,7 +47,8 @@ public abstract class MixinServerNameResolver {
     @Final
     private ServerAddressResolver resolver;
 
-    @Inject(method = "resolveAddress", at = @At("HEAD"), cancellable = true)
+    // Handle NetherNet before other cancellable HEAD callbacks can return a Java DNS or SRV result.
+    @Inject(method = "resolveAddress", at = @At("HEAD"), cancellable = true, order = 900)
     private void resolveBedrockAddress(final ServerAddress address, final CallbackInfoReturnable<Optional<ResolvedServerAddress>> cir) {
         final SocketAddress netherNetAddress = ((IServerAddress) (Object) address).viaFabricPlusBedrock$getNetherNetAddress();
         if (netherNetAddress != null) {
