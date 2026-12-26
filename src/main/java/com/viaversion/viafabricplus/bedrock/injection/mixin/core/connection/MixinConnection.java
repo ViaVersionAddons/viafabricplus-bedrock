@@ -31,6 +31,7 @@ import com.viaversion.viafabricplus.bedrock.features.friends.BedrockFriendsServi
 import com.viaversion.viafabricplus.bedrock.protocoltranslator.network.NetherNetInetSocketAddress;
 import com.viaversion.viafabricplus.bedrock.protocoltranslator.network.NetherNetJsonRpcAddress;
 import com.viaversion.viafabricplus.bedrock.protocoltranslator.network.NetherNetLanAddress;
+import com.viaversion.viafabricplus.bedrock.protocoltranslator.network.OfflineBedrockIdentity;
 import com.viaversion.viafabricplus.injection.access.core.IConnection;
 import com.viaversion.viaversion.api.protocol.version.ProtocolVersion;
 import io.netty.bootstrap.AbstractBootstrap;
@@ -44,12 +45,14 @@ import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.server.network.EventLoopGroupHolder;
 import net.raphimc.minecraftauth.bedrock.BedrockAuthManager;
 import net.raphimc.minecraftauth.bedrock.model.MinecraftMultiplayerToken;
 import net.raphimc.viabedrock.api.BedrockProtocolVersion;
+import net.raphimc.viabedrock.protocol.storage.AuthData;
 import org.cloudburstmc.netty.channel.nethernet.NetherNetChannelFactory;
 import org.cloudburstmc.netty.channel.nethernet.config.NetherChannelOption;
 import org.cloudburstmc.netty.channel.nethernet.config.NetherNetAddress;
@@ -130,6 +133,10 @@ public abstract class MixinConnection extends SimpleChannelInboundHandler<Packet
             } catch (IOException exception) {
                 throw new IllegalStateException("Could not refresh the Bedrock multiplayer identity", exception);
             }
+        } else if (signaling instanceof NetherNetHTTPClientSignaling) {
+            final AuthData identity = OfflineBedrockIdentity.create(Minecraft.getInstance().getUser().getName());
+            instance.attr(OfflineBedrockIdentity.AUTH_DATA, identity);
+            instance.option(NetherChannelOption.NETHER_CLIENT_IDENTITY, OperatorIdentity.fromToken(identity.getSessionKeyPair(), identity.getMultiplayerToken(), "self"));
         }
         return instance.channelFactory(NetherNetChannelFactory.client(signaling));
     }

@@ -26,6 +26,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.viaversion.viafabricplus.ViaFabricPlus;
 import com.viaversion.viafabricplus.bedrock.ViaFabricPlusBedrock;
+import com.viaversion.viafabricplus.bedrock.protocoltranslator.network.OfflineBedrockIdentity;
 import com.viaversion.viafabricplus.injection.access.core.IConnection;
 import com.viaversion.viaversion.api.connection.UserConnection;
 import java.io.IOException;
@@ -57,6 +58,12 @@ public abstract class MixinConnectScreen_1 {
         }
 
         final UserConnection connection = ((IConnection) clientConnection).viaFabricPlus$getUserConnection();
+        final AuthData offlineIdentity = connection.getChannel().attr(OfflineBedrockIdentity.AUTH_DATA).getAndSet(null);
+        if (offlineIdentity != null) {
+            connection.put(offlineIdentity);
+            return;
+        }
+
         final BedrockAuthManager account = ViaFabricPlusBedrock.impl().account().get();
         if (account == null) {
             ViaFabricPlusBedrock.impl().logger().warn("Could not get Bedrock account. Joining online mode servers will not work!");
