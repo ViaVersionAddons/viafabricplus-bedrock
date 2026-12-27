@@ -22,16 +22,9 @@
 package com.viaversion.viafabricplus.bedrock.injection.mixin.features.misc;
 
 import com.viaversion.viafabricplus.ViaFabricPlus;
-import com.viaversion.viaversion.api.connection.UserConnection;
-import com.viaversion.viaversion.api.protocol.packet.PacketWrapper;
-import com.viaversion.viaversion.api.type.Types;
+import com.viaversion.viafabricplus.bedrock.features.global.BedrockPlayerInput;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.raphimc.viabedrock.api.BedrockProtocolVersion;
-import net.raphimc.viabedrock.protocol.BedrockProtocol;
-import net.raphimc.viabedrock.protocol.ServerboundBedrockPackets;
-import net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.InteractPacketPayload_Action;
-import net.raphimc.viabedrock.protocol.storage.EntityTracker;
-import net.raphimc.viabedrock.protocol.types.BedrockTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -46,16 +39,7 @@ public abstract class MixinInventoryScreen {
             return;
         }
 
-        final UserConnection connection = ViaFabricPlus.api().userConnection();
-        if (connection == null) {
-            return;
-        }
-
-        final PacketWrapper interact = PacketWrapper.create(ServerboundBedrockPackets.INTERACT, connection);
-        interact.write(Types.UNSIGNED_BYTE, (short) InteractPacketPayload_Action.OpenInventory.getValue()); // action
-        interact.write(BedrockTypes.UNSIGNED_VAR_LONG, connection.get(EntityTracker.class).getClientPlayer().runtimeId()); // target entity runtime id
-        interact.write(BedrockTypes.OPTIONAL_POSITION_3F, null); // position
-        interact.sendToServer(BedrockProtocol.class);
+        BedrockPlayerInput.openInventory(ViaFabricPlus.api().userConnection());
     }
 
 }

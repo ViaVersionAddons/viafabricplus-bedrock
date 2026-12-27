@@ -22,4 +22,13 @@ dependencies {
         exclude(group = "dev.opencollab", module = "libdatachannel-java")
     }
     jarInJar(libs.libdatachannel.java.arch.detect)
+
+    testImplementation(libs.junit.jupiter)
+    testImplementation(libs.mockito.core)
+    testRuntimeOnly(libs.junit.launcher)
+}
+
+tasks.test {
+    useJUnitPlatform()
+    workingDir = temporaryDir
 }
