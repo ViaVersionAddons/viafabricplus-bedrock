@@ -38,7 +38,7 @@
   "mixins": [
     "viafabricplus-bedrock.mixins.json"
   ],
-  "accessWidener": "viafabricplus-bedrock.accesswidener",
+  "accessWidener": "viafabricplus-bedrock.classtweaker",
   "depends": {
     "minecraft": "${mcVersion}",
     "java": ">=25",
