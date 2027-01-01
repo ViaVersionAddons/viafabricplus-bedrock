@@ -1,5 +1,8 @@
 # ViaFabricPlus Bedrock
 
+> [!IMPORTANT]
+> This repository is archived. Development continues in the [ViaBedrock](https://github.com/ViaVersionAddons/ViaBedrock/tree/main/viafabricplus) repository, please report issues and open pull requests there.
+
 Addon for [ViaFabricPlus](https://github.com/ViaVersion/ViaFabricPlus) that adds Minecraft: Bedrock Edition support.
 
 ## Usage
